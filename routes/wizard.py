@@ -10,7 +10,27 @@ wizard_bp = Blueprint('wizard', __name__, template_folder='../templates')
 @wizard_bp.route('/wizard')
 @login_required
 def index():
-    return render_template('wizard/index.html')
+    email = current_user.public_email
+
+    from services.individual_service import IndividualService
+    from services.entity_service import EntityService
+    from services.address_service import AddressService
+    from services.bank_account_service import BankAccountService
+
+    ind = IndividualService.get_by_email(email)
+    ent = EntityService.get_by_regno(IndividualService.get_reg_no(email)) if ind else None
+    addr = AddressService.get_primary(email)
+    bank = BankAccountService.get_primary(email)
+
+    completed = {
+        'individual': ind is not None and bool(ind.first_name),
+        'entity': ent is not None and bool(ent.registration_name),
+        'address': addr is not None and bool(addr.line1),
+        'bank': bank is not None and bool(bank.account_number),
+    }
+
+    regno = ent.registration_number if ent else ''
+    return render_template('wizard/index.html', completed=completed, regno=regno, email=email)
 
 
 @wizard_bp.route('/wizard/individual', methods=['GET', 'POST'])

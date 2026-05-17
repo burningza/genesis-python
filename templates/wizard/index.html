@@ -8,62 +8,136 @@
             <li class="breadcrumb-item active">Wizards</li>
         </ol>
     </nav>
+
     <div class="text-center text-white pt-3">
+        <!-- Row 1: Individual + Entity -->
         <div class="row">
             <div class="col-md-6 mb-3">
                 <div class="card card-transparency h-100">
-                    <div class="card-body">
+                    <div class="card-body text-center">
+                        {% if completed.individual %}
+                            <div class="float-right text-success"><i class="fas fa-check-circle fa-2x"></i></div>
+                        {% endif %}
                         <i class="fas fa-user fa-4x mb-3"></i>
-                        <h4>Individual</h4>
-                        <p class="text-white-50">Register an individual client</p>
-                        <a href="{{ url_for('wizard.individual') }}" class="btn btn-outline-light">
-                            <i class="fas fa-arrow-right"></i> Open
+                        <h4 class="card-title">Individual</h4>
+                        <h6 class="card-subtitle text-white-50 mb-2">Know Your Client (FICA)</h6>
+                        <p class="card-text text-white small">
+                            Start your onboarding with the individual wizard to help us complete the regulatory obligations.
+                        </p>
+                        <a href="{{ url_for('wizard.individual') }}" class="btn btn-lg btn-outline-light">
+                            {% if completed.individual %}Edit{% else %}Start{% endif %} <i class="fas fa-magic ml-2"></i>
                         </a>
+                    </div>
+                    <div class="card-footer text-muted text-center">
+                        <div>Supporting Documents</div>
+                        <span class="badge badge-pill badge-primary">ID Document</span>
+                        <span class="badge badge-pill badge-primary">Tax Certificate</span>
+                        <span class="badge badge-pill badge-primary">Passport</span>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 mb-3">
                 <div class="card card-transparency h-100">
-                    <div class="card-body">
+                    <div class="card-body text-center">
+                        {% if completed.entity %}
+                            <div class="float-right text-success"><i class="fas fa-check-circle fa-2x"></i></div>
+                        {% endif %}
                         <i class="fas fa-building fa-4x mb-3"></i>
-                        <h4>Entity</h4>
-                        <p class="text-white-50">Register a company or trust</p>
-                        <a href="{{ url_for('wizard.entity') }}" class="btn btn-outline-light">
-                            <i class="fas fa-arrow-right"></i> Open
+                        <h4 class="card-title">Entity</h4>
+                        <h6 class="card-subtitle text-white-50 mb-2">Know Your Client (FICA)</h6>
+                        <p class="card-text text-white small">
+                            Build your company profile as a registered entity to meet policy and regulatory obligation.
+                        </p>
+                        <a href="{{ url_for('wizard.entity') }}?regno={{ regno or '' }}" class="btn btn-lg btn-outline-light">
+                            {% if completed.entity %}Edit{% else %}Start{% endif %} <i class="fas fa-magic ml-2"></i>
                         </a>
                     </div>
+                    <div class="card-footer text-muted text-center">
+                        <div>Supporting Documents</div>
+                        <span class="badge badge-pill badge-primary">CIPC Certificate</span>
+                        <span class="badge badge-pill badge-primary">Shareholder Agreements</span>
+                        <span class="badge badge-pill badge-primary">Organogram</span>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <!-- Row 2: Address + Bank Account -->
         <div class="row">
-            <div class="col-md-4 mb-3">
+            <div class="col-md-6 mb-3">
                 <div class="card card-transparency h-100">
                     <div class="card-body">
-                        <i class="fas fa-map-marker-alt fa-3x mb-3"></i>
-                        <h5>Address</h5>
-                        <a href="{{ url_for('wizard.address') }}" class="btn btn-outline-light btn-sm">Open</a>
+                        {% if completed.address %}
+                            <div class="float-right text-success"><i class="fas fa-check-circle fa-2x"></i></div>
+                        {% endif %}
+                        <h4 class="card-title text-white"><i class="fas fa-map-marker-alt"></i> Address</h4>
+                        <h6 class="card-subtitle text-white-50 mb-2">FICA regulatory obligations</h6>
+                        <p class="card-text text-white small">
+                            Continue your onboarding by adding your addresses. The information is only used for official purposes.
+                        </p>
+                        <a href="{{ url_for('wizard.address') }}" class="btn btn-lg btn-outline-light">
+                            {% if completed.address %}Edit{% else %}Start{% endif %} <i class="fas fa-magic ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="card-footer text-muted text-center">
+                        <div>Supporting Documents</div>
+                        <span class="badge badge-pill badge-primary">Proof of Residence</span>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mb-3">
+            <div class="col-md-6 mb-3">
                 <div class="card card-transparency h-100">
-                    <div class="card-body">
-                        <i class="fas fa-university fa-3x mb-3"></i>
-                        <h5>Bank Account</h5>
-                        <a href="{{ url_for('wizard.bank_account') }}" class="btn btn-outline-light btn-sm">Open</a>
+                    <div class="card-body text-center">
+                        {% if completed.bank %}
+                            <div class="float-right text-success"><i class="fas fa-check-circle fa-2x"></i></div>
+                        {% endif %}
+                        <i class="fas fa-university fa-4x mb-3"></i>
+                        <h4 class="card-title">Banking</h4>
+                        <h6 class="card-subtitle text-white-50 mb-2">Bank Accounting Details</h6>
+                        <p class="card-text text-white small">
+                            Complete your onboarding as an individual person while helping us complete our regulatory obligations.
+                        </p>
+                        <a href="{{ url_for('wizard.bank_account') }}" class="btn btn-lg btn-outline-light">
+                            {% if completed.bank %}Edit{% else %}Start{% endif %} <i class="fas fa-magic ml-2"></i>
+                        </a>
                     </div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="card card-transparency h-100">
-                    <div class="card-body">
-                        <i class="fas fa-folder-open fa-3x mb-3"></i>
-                        <h5>Vault</h5>
-                        <a href="{{ url_for('wizard.vault') }}" class="btn btn-outline-light btn-sm">Open</a>
+                    <div class="card-footer text-muted text-center">
+                        <div>Supporting Documents</div>
+                        <span class="badge badge-pill badge-primary">Bank Account Confirmation Letter</span>
+                        <span class="badge badge-pill badge-primary">Bank Statements (3 months)</span>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Row 3: Vault -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <h4 class="card-title"><i class="fas fa-shield-alt"></i> Vault</h4>
+                        <h6 class="card-subtitle text-white-50 mb-2">Access and view everything you have uploaded.</h6>
+                        <p class="card-text text-white small">
+                            Make sure two factor authentication is enabled before attempting.
+                        </p>
+                        <a href="{{ url_for('wizard.vault') }}" class="btn btn-lg btn-outline-light">
+                            Open <i class="fas fa-magic ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="card-footer text-muted text-center">
+                        <div>Features</div>
+                        <span class="badge badge-pill badge-primary">Free</span>
+                        <span class="badge badge-pill badge-primary">Safe</span>
+                        <span class="badge badge-pill badge-primary">Secured</span>
+                        <span class="badge badge-pill badge-primary">Fast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="note note-primary black-text mt-3">
+            <strong><i class="fas fa-magic"></i></strong> Our simple wizards eases the data collection practices across industries.
+        </p>
     </div>
 </div>
 {% endblock %}

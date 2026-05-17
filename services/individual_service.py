@@ -34,5 +34,10 @@ class IndividualService:
         return ind
 
     @staticmethod
+    def get_reg_no(email):
+        ind = Individual.query.filter_by(public_email=email).first()
+        return ind.reg_no if ind else None
+
+    @staticmethod
     def list_all():
         return Individual.query.all()
