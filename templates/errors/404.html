@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not Found{% endblock %}
+{% block content %}
+<div class="text-center text-white" style="margin-top: 15vh;">
+    <h1 class="display-1">404</h1>
+    <p class="lead"><i class="fas fa-map-signs"></i> The page you're looking for doesn't exist.</p>
+    <a href="{{ url_for('home.index') }}" class="btn btn-outline-light mt-3">Return Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Getting Started{% endblock %}
+{% block content %}
+<div class="text-white" style="margin-top: 5vh;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-dark">
+            <li class="breadcrumb-item"><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li class="breadcrumb-item active">Getting Started</li>
+        </ol>
+    </nav>
+    <div class="card card-transparency mt-3">
+        <div class="card-body">
+            <h2><i class="fas fa-rocket"></i> Getting Started with GENESIS</h2>
+            <p>Follow these steps to begin using the platform.</p>
+            <hr>
+            <div class="media mt-4">
+                <div class="mr-3"><span class="badge badge-primary badge-pill" style="font-size: 1.5rem;">1</span></div>
+                <div class="media-body">
+                    <h5><i class="fas fa-user-plus"></i> Create Account</h5>
+                    <p class="text-white-50">Log in with your credentials. Administrators and Representatives have access to client onboarding.</p>
+                </div>
+            </div>
+            <div class="media mt-4">
+                <div class="mr-3"><span class="badge badge-primary badge-pill" style="font-size: 1.5rem;">2</span></div>
+                <div class="media-body">
+                    <h5><i class="fas fa-address-card"></i> Complete Profile</h5>
+                    <p class="text-white-50">Set up your profile and configure partner settings (FSP details, branding).</p>
+                </div>
+            </div>
+            <div class="media mt-4">
+                <div class="mr-3"><span class="badge badge-primary badge-pill" style="font-size: 1.5rem;">3</span></div>
+                <div class="media-body">
+                    <h5><i class="fas fa-users"></i> Onboard Clients</h5>
+                    <p class="text-white-50">Use the Wizard to register Individuals and Entities. Collect addresses, bank accounts, and supporting documents.</p>
+                </div>
+            </div>
+            <div class="media mt-4">
+                <div class="mr-3"><span class="badge badge-primary badge-pill" style="font-size: 1.5rem;">4</span></div>
+                <div class="media-body">
+                    <h5><i class="fas fa-folder-open"></i> Manage Documents</h5>
+                    <p class="text-white-50">Upload and manage client documents in the secure Vault. ID documents, proof of residence, tax certificates, and more.</p>
+                </div>
+            </div>
+            <div class="media mt-4">
+                <div class="mr-3"><span class="badge badge-primary badge-pill" style="font-size: 1.5rem;">5</span></div>
+                <div class="media-body">
+                    <h5><i class="fas fa-file-signature"></i> Generate Mandates</h5>
+                    <p class="text-white-50">Generate FSCA-compliant investment mandates and client agreements from templates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Address{% endblock %}
+{% block content %}
+<div class="mt-3">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb bg-dark"><li class="breadcrumb-item"><a href="{{ url_for('home.index') }}">Home</a></li><li class="breadcrumb-item"><a href="{{ url_for('wizard.index') }}">Wizards</a></li><li class="breadcrumb-item active">Address</li></ol></nav>
+    <div class="card card-transparency">
+        <div class="card-header bg-dark text-white"><h5><i class="fas fa-map-marker-alt"></i> Address Details</h5></div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('wizard.save_address') }}">
+                <input type="hidden" name="row_key" value="{{ model.get('row_key', '') }}">
+                <input type="hidden" name="public_email" value="{{ model.public_email }}">
+                <input type="hidden" name="created_by" value="{{ model.created_by }}">
+                <input type="hidden" name="address_type" value="Residential">
+                <input type="hidden" name="is_primary" value="1">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Line 1</label>
+                        <input name="line1" class="form-control" value="{{ model.line1 }}" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Line 2</label>
+                        <input name="line2" class="form-control" value="{{ model.line2 }}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label class="text-white">Town/City</label>
+                        <input name="town_city" class="form-control" value="{{ model.town_city }}" required>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="text-white">State/Province</label>
+                        <input name="state_province" class="form-control" value="{{ model.state_province }}">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="text-white">Postal Code</label>
+                        <input name="postal_code" class="form-control" value="{{ model.postal_code }}">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="text-white">Country</label>
+                        <select name="country_iso" class="form-control">
+                            <option value="ZA" selected>South Africa</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                <a href="{{ url_for('wizard.index') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

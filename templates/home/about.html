@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="text-white" style="margin-top: 5vh;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-dark">
+            <li class="breadcrumb-item"><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li class="breadcrumb-item active">About</li>
+        </ol>
+    </nav>
+    <div class="card card-transparency mt-3">
+        <div class="card-body">
+            <h2><i class="fas fa-info-circle"></i> About GENESIS</h2>
+            <p class="mt-3">
+                GENESIS is an intelligent governance and regulatory compliance platform designed for 
+                Financial Services Providers (FSPs) regulated by the FSCA (Financial Sector Conduct Authority) 
+                in South Africa.
+            </p>
+            <p>
+                Built by <strong>Orion Intelligence (Pty) Ltd</strong>, GENESIS streamlines client onboarding, 
+                mandate management, and document vault operations — replacing paper-based workflows with 
+                a secure, compliant digital platform.
+            </p>
+        </div>
+    </div>
+    <div class="card card-transparency mt-3">
+        <div class="card-body">
+            <h4><i class="fas fa-cubes"></i> Core Capabilities</h4>
+            <div class="row mt-3">
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-user-plus fa-3x mb-2"></i>
+                        <h5>Client Onboarding</h5>
+                        <p class="text-white-50 small">Individual and entity registration with FICA/KYC compliance</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-file-signature fa-3x mb-2"></i>
+                        <h5>Mandate Generation</h5>
+                        <p class="text-white-50 small">Automated investment mandate documents from templates</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-folder-open fa-3x mb-2"></i>
+                        <h5>Secure Vault</h5>
+                        <p class="text-white-50 small">Document storage and management per client</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

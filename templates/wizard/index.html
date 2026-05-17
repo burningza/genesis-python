@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Wizards{% endblock %}
+{% block content %}
+<div class="mt-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-dark">
+            <li class="breadcrumb-item"><a href="{{ url_for('home.getting_started') }}">Home</a></li>
+            <li class="breadcrumb-item active">Wizards</li>
+        </ol>
+    </nav>
+    <div class="text-center text-white pt-3">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <i class="fas fa-user fa-4x mb-3"></i>
+                        <h4>Individual</h4>
+                        <p class="text-white-50">Register an individual client</p>
+                        <a href="{{ url_for('wizard.individual') }}" class="btn btn-outline-light">
+                            <i class="fas fa-arrow-right"></i> Open
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <i class="fas fa-building fa-4x mb-3"></i>
+                        <h4>Entity</h4>
+                        <p class="text-white-50">Register a company or trust</p>
+                        <a href="{{ url_for('wizard.entity') }}" class="btn btn-outline-light">
+                            <i class="fas fa-arrow-right"></i> Open
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <i class="fas fa-map-marker-alt fa-3x mb-3"></i>
+                        <h5>Address</h5>
+                        <a href="{{ url_for('wizard.address') }}" class="btn btn-outline-light btn-sm">Open</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <i class="fas fa-university fa-3x mb-3"></i>
+                        <h5>Bank Account</h5>
+                        <a href="{{ url_for('wizard.bank_account') }}" class="btn btn-outline-light btn-sm">Open</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card card-transparency h-100">
+                    <div class="card-body">
+                        <i class="fas fa-folder-open fa-3x mb-3"></i>
+                        <h5>Vault</h5>
+                        <a href="{{ url_for('wizard.vault') }}" class="btn btn-outline-light btn-sm">Open</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

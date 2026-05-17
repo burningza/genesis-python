@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  genesis:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=dev
+      - SECRET_KEY=change-me-in-production
+      - DATABASE_URL=sqlite:///genesis.db
+      - VAULT_PATH=/app/vault
+    volumes:
+      - genesis_data:/app/vault
+      - genesis_db:/app/instance
+
+volumes:
+  genesis_data:
+  genesis_db:

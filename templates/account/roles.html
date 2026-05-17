@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="margin-top: 5vh;">
+    <div class="col-md-6">
+        <div class="card card-transparency">
+            <div class="card-header bg-dark text-white">
+                <h5><i class="fas fa-shield-alt"></i> Roles & Permissions</h5>
+            </div>
+            <div class="card-body text-white">
+                <table class="table table-dark table-borderless">
+                    <thead>
+                        <tr><th>Role</th><th>Assigned</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Administrator</td><td>{% if current_user.has_role('Administrator') %}<i class="fas fa-check text-success"></i>{% else %}<i class="fas fa-times text-danger"></i>{% endif %}</td></tr>
+                        <tr><td>Key Individual</td><td>{% if current_user.has_role('KeyIndividual') %}<i class="fas fa-check text-success"></i>{% else %}<i class="fas fa-times text-danger"></i>{% endif %}</td></tr>
+                        <tr><td>Representative</td><td>{% if current_user.has_role('Representative') %}<i class="fas fa-check text-success"></i>{% else %}<i class="fas fa-times text-danger"></i>{% endif %}</td></tr>
+                        <tr><td>User</td><td>{% if current_user.has_role('User') %}<i class="fas fa-check text-success"></i>{% else %}<i class="fas fa-times text-danger"></i>{% endif %}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

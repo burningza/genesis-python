@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Bank Account{% endblock %}
+{% block content %}
+<div class="mt-3">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb bg-dark"><li class="breadcrumb-item"><a href="{{ url_for('home.index') }}">Home</a></li><li class="breadcrumb-item"><a href="{{ url_for('wizard.index') }}">Wizards</a></li><li class="breadcrumb-item active">Bank Account</li></ol></nav>
+    <div class="card card-transparency">
+        <div class="card-header bg-dark text-white"><h5><i class="fas fa-university"></i> Bank Account Details</h5></div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('wizard.save_bank_account') }}">
+                <input type="hidden" name="row_key" value="{{ model.get('row_key', '') }}">
+                <input type="hidden" name="public_email" value="{{ model.public_email }}">
+                <input type="hidden" name="created_by" value="{{ model.created_by }}">
+                <input type="hidden" name="is_primary" value="1">
+                <input type="hidden" name="country_iso" value="ZA">
+                <input type="hidden" name="currency_iso" value="ZAR">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Account Holder</label>
+                        <input name="account_holder" class="form-control" value="{{ model.account_holder }}" required>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Bank Name</label>
+                        <select name="bank_name" class="form-control">
+                            <option value="">Select...</option>
+                            <option value="ABSA" {% if model.bank_name == 'ABSA' %}selected{% endif %}>ABSA</option>
+                            <option value="Capitec" {% if model.bank_name == 'Capitec' %}selected{% endif %}>Capitec</option>
+                            <option value="First National Bank" {% if model.bank_name == 'First National Bank' %}selected{% endif %}>First National Bank</option>
+                            <option value="Investec" {% if model.bank_name == 'Investec' %}selected{% endif %}>Investec</option>
+                            <option value="Nedbank" {% if model.bank_name == 'Nedbank' %}selected{% endif %}>Nedbank</option>
+                            <option value="Standard Bank" {% if model.bank_name == 'Standard Bank' %}selected{% endif %}>Standard Bank</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label class="text-white">Account Number</label>
+                        <input name="account_number" class="form-control" value="{{ model.account_number }}">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="text-white">Branch Code</label>
+                        <input name="branch_code" class="form-control" value="{{ model.branch_code }}">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="text-white">Account Type</label>
+                        <select name="account_type" class="form-control">
+                            <option value="Cheque" {% if model.account_type == 'Cheque' %}selected{% endif %}>Cheque</option>
+                            <option value="Savings" {% if model.account_type == 'Savings' %}selected{% endif %}>Savings</option>
+                            <option value="Transmission" {% if model.account_type == 'Transmission' %}selected{% endif %}>Transmission</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label class="text-white">Swift Code</label>
+                        <input name="swift_code" class="form-control" value="{{ model.swift_code }}">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+                <a href="{{ url_for('wizard.index') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
