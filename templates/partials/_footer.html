@@ -1,5 +1,36 @@
-<footer class="footer mt-auto py-3 text-center text-white-50">
-    <div class="container">
-        <span class="text-muted">&copy; {% if now %}{{ now.year }}{% else %}2024{% endif %} GENESIS&trade; &mdash; Intelligent Governance Solutions</span>
+<footer id="sticky-footer" class="mt-2 bg-dark text-white">
+    <div class="d-flex justify-content-between">
+        <div class="pl-2">
+            <small>
+                RS ANDERSON TREASURY (PTY) LTD<br>
+                FSP NO 45001<br>
+            </small>
+        </div>
+        <div class="flex-grow-1 text-center">
+            <div class="text-center text-white pt-3">
+                <a class="btn btn-outline-white" href="{{ url_for('home.getting_started') }}">
+                    <i class="fas fa-door-open ml-2"></i> Home
+                </a>
+                <a class="btn btn-outline-white" href="{{ url_for('home.legal') }}">
+                    <i class="fas fa-balance-scale ml-2"></i> Legal
+                </a>
+                <a class="btn btn-outline-white" href="{{ url_for('home.contact') }}">
+                    Contact <i class="fas fa-mail-bulk ml-2"></i>
+                </a>
+                <a class="btn btn-outline-white" href="{{ url_for('home.about') }}">
+                    About <i class="fas fa-graduation-cap ml-2"></i>
+                </a>
+            </div>
+            <br>
+            <small>
+                This document is the property of RS ANDERSON TREASURY (PTY) LTD and is strictly confidential.<br>
+                Copyright 2021 &copy;
+            </small>
+        </div>
+        <div class="pr-2">
+            <small>
+                Genesis GENESIS<br>
+            </small>
+        </div>
     </div>
 </footer>

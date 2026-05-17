@@ -4,7 +4,7 @@ from flask import Flask, render_template, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_migrate import Migrate
-from flask_wtf.csrf import CSRFError
+from flask_wtf.csrf import CSRFProtect, CSRFError
 from config import config_map
 
 db = SQLAlchemy()
@@ -30,6 +30,8 @@ def create_app(config_name=None):
     db.init_app(app)
     login_manager.init_app(app)
     migrate.init_app(app, db)
+    csrf = CSRFProtect()
+    csrf.init_app(app)
     login_manager.login_view = 'account.login'
     login_manager.login_message_category = 'info'
 

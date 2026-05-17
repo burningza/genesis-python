@@ -5,29 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="description" content="GENESIS">
-    <title>{% block title %}{% endblock %} | GENESIS&trade;</title>
+    <title>{% block title %}{% endblock %} | GENESIS</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    {% block head %}{% endblock %}
 </head>
-<body class="d-flex flex-column">
-    <div class="overlay"></div>
-    <div class="container-bg">
-        <video poster="{{ url_for('static', filename='img/bg/genesis-bg-1.jpg') }}" playsinline autoplay muted loop>
-            <source src="{{ url_for('static', filename='vid/Lines-min.compressed.mp4') }}" type="video/mp4">
-        </video>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" href="{{ url_for('home.index') }}">
+                    <img src="{{ url_for('static', filename='img/logo/genesis_logo.jpg') }}" alt="GENESIS" height="30">
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ url_for('home.index') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ url_for('home.privacy') }}">Privacy</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ url_for('account.profile') }}">Welcome {{ current_user.public_email }}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ url_for('account.logout') }}">Sign Out</a>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="{{ url_for('account.login') }}">Sign In</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            {% include 'partials/_cookie_consent.html' %}
+            {% include 'partials/_messages.html' %}
+            {% block content %}{% endblock %}
+        </main>
     </div>
-    <div id="page-content">
+    <footer class="border-top footer text-muted">
         <div class="container">
-            <main role="main" id="page-content">
-                {% include 'partials/_cookie_consent.html' %}
-                {% include 'partials/_messages.html' %}
-                {% block content %}{% endblock %}
-            </main>
+            &copy; 2020 - GENESIS - <a href="{{ url_for('home.privacy') }}">Privacy</a>
         </div>
-    </div>
-    {% include 'partials/_footer.html' %}
+    </footer>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/site.js') }}"></script>

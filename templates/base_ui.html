@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="description" content="GENESIS">
+    <title>{% block title %}{% endblock %} | GENESIS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="d-flex flex-column body-bg">
+    <div class="overlay"></div>
+    <div class="container-bg">
+        <video poster="{{ url_for('static', filename='img/bg/genesis-bg-1.jpg') }}" playsinline autoplay muted loop>
+            <source src="{{ url_for('static', filename='vid/Lines-min.compressed.mp4') }}" type="video/mp4">
+        </video>
+    </div>
+
+    <header class="header" id="header">
+        <div class="header__toggle">
+            <i class='fa fa-bars' id="header-toggle"></i>
+        </div>
+        <div class="header__img">
+            <img src="{{ url_for('static', filename='img/logo/genesis_logo_no_frame.jpg') }}" alt="GENESIS">
+        </div>
+    </header>
+
+    <div class="l-navbar" id="nav-bar">
+        <nav class="nav">
+            <div>
+                <a href="{{ url_for('home.index') }}" class="nav__logo">
+                    <img class="nav__logo-icon" src="{{ url_for('static', filename='img/logo/genesis_logo_no_frame.jpg') }}">
+                    <span class="nav__logo-name">GENESIS</span>
+                </a>
+                <div class="nav__list">
+                    <a href="{{ url_for('home.index') }}" class="nav__link active">
+                        <i class='fa fa-tachometer-alt nav__icon'></i>
+                        <span class="nav__name">Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('wizard.index') }}" class="nav__link">
+                        <i class='fa fa-magic nav__icon'></i>
+                        <span class="nav__name">Wizards</span>
+                    </a>
+                    <a href="#" class="nav__link">
+                        <i class='fa fa-bell nav__icon'></i>
+                        <span class="nav__name">Notification</span>
+                    </a>
+                    <a href="{{ url_for('vault.index') }}" class="nav__link">
+                        <i class='fa fa-shield-alt nav__icon'></i>
+                        <span class="nav__name">Vault</span>
+                    </a>
+                    <a href="#" class="nav__link">
+                        <i class='fa fa-chart-line nav__icon'></i>
+                        <span class="nav__name">Analytics</span>
+                    </a>
+                    <a href="#" class="nav__link">
+                        <i class='fa fa-mail-bulk nav__icon'></i>
+                        <span class="nav__name">Support</span>
+                    </a>
+                </div>
+            </div>
+            <a href="{{ url_for('account.logout') }}" class="nav__link">
+                <i class='fa fa-sign-out-alt nav__icon'></i>
+                <span class="nav__name">Log Out</span>
+            </a>
+        </nav>
+    </div>
+
+    <div id="page-content">
+        <div class="container">
+            <main role="main" id="page-content">
+                {% include 'partials/_cookie_consent.html' %}
+                {% include 'partials/_messages.html' %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {% include 'partials/_footer.html' %}
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
