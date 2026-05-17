@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import os
 from docx import Document
 from docx.oxml.ns import qn
 
@@ -17,6 +18,23 @@ class MandateGenerator(ABC):
     @abstractmethod
     def generate(self, template_bytes: bytes, **kwargs) -> bytes:
         ...
+
+    def get_template_path(self) -> str:
+        """Return the absolute path to this mandate's docx template."""
+        tmpl_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            'templates', 'docx'
+        )
+        name_map = {
+            'ccm': 'ccm.docx',
+            'appointment': 'appointment.docx',
+            'fx_indemnity': 'fx_indemnity.docx',
+            'crypto_checklist': 'crypto_checklist.docx',
+            'individual_self_cert': 'individual_self_cert.docx',
+            'entity_self_cert': 'entity_self_cert.docx',
+        }
+        filename = name_map.get(self.name, f'{self.name}.docx')
+        return os.path.join(tmpl_dir, filename)
 
     @staticmethod
     def set_plain_text_by_tag(doc: Document, tag: str, text: str):

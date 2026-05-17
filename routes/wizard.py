@@ -1,4 +1,6 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
+import os
+from io import BytesIO
+from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 
@@ -22,7 +24,31 @@ def individual():
 
     existing = IndividualService.get_by_email(email) if email else None
 
-    form = IndividualForm()
+    # Build initial data from request args or existing record
+    initial = {}
+    if existing:
+        initial = {
+            'row_key': existing.row_key or '',
+            'reg_no': regno,
+            'title': existing.title or 'Mr',
+            'initials': existing.initials or '',
+            'first_name': existing.first_name or '',
+            'last_name': existing.last_name or '',
+            'identification_number': existing.identification_number or '',
+            'passport_number': existing.passport_number or '',
+            'mobile_number': existing.mobile_number or '',
+            'tax_number': existing.tax_number or '',
+            'marital_status': existing.marital_status or '',
+            'employment_status': existing.employment_status or '',
+            'born_in_za': existing.born_in_za or False,
+            'za_citizen': existing.za_citizen or False,
+            'us_citizen': existing.us_citizen or False,
+            'us_person': existing.us_person or False,
+        }
+    else:
+        initial = {'reg_no': regno, 'title': 'Mr'}
+
+    form = IndividualForm(data=initial)
 
     if form.validate_on_submit():
         data = {
@@ -63,25 +89,13 @@ def individual():
             else:
                 IndividualService.save(data)
                 flash('Individual created.', 'success')
+
+            # "Save & Next" goes to entity step
+            if request.form.get('action') == 'next':
+                return redirect(url_for('wizard.entity', regno=regno))
             return redirect(url_for('wizard.index'))
         except Exception as e:
             flash(f'Error saving: {e}', 'danger')
-
-    # Pre-populate from existing data
-    if existing and not form.is_submitted():
-        form.row_key.data = existing.row_key
-        form.reg_no.data = regno
-        form.email.data = email
-        form.title.data = existing.title or 'Mr'
-        form.initials.data = existing.initials or ''
-        form.first_name.data = existing.first_name or ''
-        form.last_name.data = existing.last_name or ''
-        form.identification_number.data = existing.identification_number or ''
-        form.passport_number.data = existing.passport_number or ''
-        form.mobile_number.data = existing.mobile_number or ''
-        form.tax_number.data = existing.tax_number or ''
-        form.maritial_status.data = existing.marital_status or ''
-        form.employment_status.data = existing.employment_status or ''
 
     return render_template('wizard/individual.html', form=form, regno=regno, email=email)
 
@@ -95,7 +109,34 @@ def entity():
     regno = request.args.get('regno', '')
 
     existing = EntityService.get_by_regno(regno) if regno else None
-    form = EntityForm()
+
+    initial = {}
+    if existing:
+        initial = {
+            'row_key': existing.row_key or '',
+            'registration_name': existing.registration_name or '',
+            'registration_number': existing.registration_number or regno,
+            'trading_name': existing.trading_name or '',
+            'registered_type': existing.registered_type or '',
+            'industry': existing.industry or '',
+            'country_of_incorporation': existing.country_of_incorporation or 'ZA',
+            'country_of_registration': existing.country_of_registration or 'ZA',
+            'tax_jurisdiction': getattr(existing, 'tax_jurisdiction', '') or '',
+            'activity_jurisdiction': getattr(existing, 'activity_jurisdiction', '') or '',
+            'introducer': getattr(existing, 'introducer', '') or '',
+            'non_resident_owner': getattr(existing, 'non_resident_owner', False),
+            'is_listed_corporation': getattr(existing, 'is_listed_corporation', False),
+            'office_phone_number': getattr(existing, 'office_phone_number', '') or '',
+            'vat_number': getattr(existing, 'vat_number', '') or '',
+            'tax_number': getattr(existing, 'tax_number', '') or '',
+            'source_of_income': getattr(existing, 'source_of_income', '') or '',
+            'source_of_funds': getattr(existing, 'source_of_funds', '') or '',
+            'source_of_wealth': getattr(existing, 'source_of_wealth', '') or '',
+        }
+    else:
+        initial = {'registration_number': regno}
+
+    form = EntityForm(data=initial)
 
     if form.validate_on_submit():
         data = {
@@ -137,20 +178,12 @@ def entity():
             else:
                 EntityService.save(data)
                 flash('Entity created.', 'success')
+
+            if request.form.get('action') == 'next':
+                return redirect(url_for('wizard.address', regno=regno, email=current_user.public_email))
             return redirect(url_for('wizard.index'))
         except Exception as e:
             flash(f'Error saving: {e}', 'danger')
-
-    # Pre-populate
-    if existing and not form.is_submitted():
-        form.row_key.data = existing.row_key
-        form.registration_name.data = existing.registration_name or ''
-        form.registration_number.data = existing.registration_number or ''
-        form.trading_name.data = existing.trading_name or ''
-        form.registered_type.data = existing.registered_type or ''
-        form.industry.data = existing.industry or ''
-        form.country_of_incorporation.data = existing.country_of_incorporation or ''
-        form.country_of_registration.data = existing.country_of_registration or ''
 
     return render_template('wizard/entity.html', form=form)
 
@@ -165,7 +198,28 @@ def address():
     email = request.args.get('email', current_user.public_email)
 
     existing = AddressService.get_primary(email) if email else None
-    form = AddressForm()
+
+    initial = {}
+    if existing:
+        initial = {
+            'row_key': existing.row_key or '',
+            'public_email': email,
+            'reg_no': regno,
+            'address_type': existing.address_type or 'Residential',
+            'line1': existing.line1 or '',
+            'line2': existing.line2 or '',
+            'suburb_area': getattr(existing, 'suburb_area', '') or '',
+            'town_city': existing.town_city or '',
+            'state_province': existing.state_province or '',
+            'postal_code': existing.postal_code or '',
+            'country_iso': existing.country_iso or 'ZA',
+            'country_of_residence': existing.country_of_residence or 'South Africa',
+            'is_primary': existing.is_primary or True,
+        }
+    else:
+        initial = {'public_email': email, 'reg_no': regno, 'country_iso': 'ZA', 'is_primary': True}
+
+    form = AddressForm(data=initial)
 
     if form.validate_on_submit():
         data = {
@@ -201,23 +255,12 @@ def address():
             else:
                 AddressService.save(data)
                 flash('Address saved.', 'success')
+
+            if request.form.get('action') == 'next':
+                return redirect(url_for('wizard.bank_account', regno=regno, email=email))
             return redirect(url_for('wizard.index'))
         except Exception as e:
             flash(f'Error saving: {e}', 'danger')
-
-    # Pre-populate
-    if existing and not form.is_submitted():
-        form.row_key.data = existing.row_key
-        form.public_email.data = email
-        form.reg_no.data = regno
-        form.address_type.data = existing.address_type or 'Residential'
-        form.line1.data = existing.line1 or ''
-        form.line2.data = existing.line2 or ''
-        form.suburb_area.data = getattr(existing, 'suburb_area', '') or ''
-        form.town_city.data = existing.town_city or ''
-        form.state_province.data = existing.state_province or ''
-        form.postal_code.data = existing.postal_code or ''
-        form.country_iso.data = existing.country_iso or 'ZA'
 
     return render_template('wizard/address.html', form=form, regno=regno, email=email)
 
@@ -232,7 +275,28 @@ def bank_account():
     email = request.args.get('email', current_user.public_email)
 
     existing = BankAccountService.get_primary(email) if email else None
-    form = BankAccountForm()
+
+    initial = {}
+    if existing:
+        initial = {
+            'row_key': existing.row_key or '',
+            'public_email': email,
+            'reg_no': regno,
+            'account_holder': existing.account_holder or '',
+            'bank_name': existing.bank_name or '',
+            'branch_name': getattr(existing, 'branch_name', '') or '',
+            'branch_code': existing.branch_code or '',
+            'account_number': existing.account_number or '',
+            'account_type': existing.account_type or 'Cheque',
+            'country_iso': existing.country_iso or 'ZA',
+            'currency_iso': existing.currency_iso or 'ZAR',
+            'swift_code': existing.swift_code or '',
+            'is_primary': existing.is_primary or True,
+        }
+    else:
+        initial = {'public_email': email, 'reg_no': regno, 'country_iso': 'ZA', 'currency_iso': 'ZAR', 'account_type': 'Cheque', 'is_primary': True}
+
+    form = BankAccountForm(data=initial)
 
     if form.validate_on_submit():
         data = {
@@ -268,26 +332,96 @@ def bank_account():
             else:
                 BankAccountService.save(data)
                 flash('Bank account saved.', 'success')
+
+            if request.form.get('action') == 'next':
+                return redirect(url_for('wizard.signature', regno=regno, email=email))
             return redirect(url_for('wizard.index'))
         except Exception as e:
             flash(f'Error saving: {e}', 'danger')
 
-    # Pre-populate
-    if existing and not form.is_submitted():
-        form.row_key.data = existing.row_key
-        form.public_email.data = email
-        form.reg_no.data = regno
-        form.account_holder.data = existing.account_holder or ''
-        form.bank_name.data = existing.bank_name or ''
-        form.branch_name.data = existing.branch_name or ''
-        form.branch_code.data = existing.branch_code or ''
-        form.account_number.data = existing.account_number or ''
-        form.account_type.data = existing.account_type or 'Cheque'
-        form.country_iso.data = existing.country_iso or 'ZA'
-        form.currency_iso.data = existing.currency_iso or 'ZAR'
-        form.swift_code.data = existing.swift_code or ''
-
     return render_template('wizard/bank_account.html', form=form, regno=regno, email=email)
+
+
+@wizard_bp.route('/wizard/signature', methods=['GET', 'POST'])
+@login_required
+def signature():
+    from services.individual_service import IndividualService
+    from services.entity_service import EntityService
+    from services.address_service import AddressService
+    from services.bank_account_service import BankAccountService
+
+    mandate = request.args.get('mandate', 'ccm')
+    regno = request.args.get('regno', '')
+    email = request.args.get('email', current_user.public_email)
+
+    ind = IndividualService.get_by_email(email) if email else None
+    ent = EntityService.get_by_regno(regno) if regno else None
+    addr = AddressService.get_primary(email) if email else None
+    bank = BankAccountService.get_primary(email) if email else None
+
+    model = {
+        'mandate': mandate,
+        'regno': regno,
+        'email': email,
+        'individual': ind.to_dict() if ind else {},
+        'entity': ent.to_dict() if ent else {},
+        'address': addr.to_dict() if addr else {},
+        'bank_account': bank.to_dict() if bank else {},
+    }
+
+    if request.method == 'POST':
+        signatory_name = request.form.get('signatory_name', '')
+
+        if not signatory_name:
+            flash('Signatory name is required.', 'danger')
+            return render_template('wizard/signature.html', model=model)
+
+        try:
+            from services.mandates.factory import MandateFactory
+
+            generator = MandateFactory.get_generator(mandate)
+            if not generator:
+                flash(f'Mandate generator not found: {mandate}', 'danger')
+                return render_template('wizard/signature.html', model=model)
+
+            tmpl_path = generator.get_template_path()
+            if not tmpl_path or not os.path.exists(tmpl_path):
+                flash(f'Template not found for: {mandate}', 'danger')
+                return render_template('wizard/signature.html', model=model)
+
+            with open(tmpl_path, 'rb') as f:
+                tmpl_bytes = f.read()
+
+            kwargs = {
+                'individual': model['individual'],
+                'entity': model['entity'],
+                'address': model['address'],
+                'bank_account': model['bank_account'],
+                'sign_date': request.form.get('sign_date', ''),
+                'signatory_name': signatory_name,
+            }
+
+            docx_bytes = generator.generate(tmpl_bytes, **kwargs)
+
+            from services.vault_service import VaultService
+
+            user_id = IndividualService.get_user_id(email) or email
+            filename = f"{mandate}_{signatory_name.replace(' ', '_')}.docx"
+
+            VaultService.upload_document(
+                user_id,
+                mandate,
+                BytesIO(docx_bytes),
+                secure_filename(filename)
+            )
+
+            flash(f'{mandate.upper()} mandate generated and saved to vault.', 'success')
+            return redirect(url_for('wizard.vault', email=email))
+
+        except Exception as e:
+            flash(f'Error generating mandate: {e}', 'danger')
+
+    return render_template('wizard/signature.html', model=model)
 
 
 @wizard_bp.route('/wizard/vault')

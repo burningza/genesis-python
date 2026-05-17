@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template
-from datetime import datetime
+from datetime import datetime, timezone
 
 home_bp = Blueprint('home', __name__, template_folder='../templates')
 
@@ -80,4 +80,4 @@ def sitemap():
 
 @home_bp.context_processor
 def inject_now():
-    return {'now': datetime.utcnow()}
+    return {'now': datetime.now(timezone.utc)}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Digital Signature{% endblock %}
+{% block content %}
+<div class="mt-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-dark">
+            <li class="breadcrumb-item"><a href="{{ url_for('home.index') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('wizard.index') }}">Wizards</a></li>
+            <li class="breadcrumb-item active">Signature</li>
+        </ol>
+    </nav>
+
+    {% include 'partials/_messages.html' %}
+
+    <!-- Progress Indicator -->
+    <div class="progress-stepper mb-4">
+        <div class="step-item completed"><div class="step-circle"><i class="fas fa-check"></i></div><span class="step-label">Individual</span></div>
+        <div class="step-connector"></div>
+        <div class="step-item completed"><div class="step-circle"><i class="fas fa-check"></i></div><span class="step-label">Entity</span></div>
+        <div class="step-connector"></div>
+        <div class="step-item completed"><div class="step-circle"><i class="fas fa-check"></i></div><span class="step-label">Address</span></div>
+        <div class="step-connector"></div>
+        <div class="step-item completed"><div class="step-circle"><i class="fas fa-check"></i></div><span class="step-label">Bank</span></div>
+        <div class="step-connector"></div>
+        <div class="step-item active"><div class="step-circle">5</div><span class="step-label">Signature</span></div>
+    </div>
+
+    <div class="card card-transparency">
+        <div class="card-header bg-dark text-white">
+            <h5><i class="fas fa-pen-nib"></i> Digital Signature — {{ model.mandate.upper() }}</h5>
+        </div>
+        <div class="card-body">
+            <!-- Mandate selector -->
+            <div class="mb-4">
+                <label class="text-white mr-2">Select Mandate:</label>
+                <select id="mandateSelect" class="form-control d-inline-block col-md-4" onchange="window.location.href=this.value">
+                    {% for m in ['ccm', 'appointment', 'fx_indemnity', 'crypto_checklist', 'individual_self_cert', 'entity_self_cert'] %}
+                    <option value="{{ url_for('wizard.signature', mandate=m, regno=model.regno, email=model.email) }}" {% if model.mandate == m %}selected{% endif %}>
+                        {{ m.replace('_', ' ').title() }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Client info summary -->
+            {% if model.individual %}
+            <div class="alert alert-info">
+                <strong>{{ model.individual.get('first_name', '') }} {{ model.individual.get('last_name', '') }}</strong>
+                — {{ model.individual.get('identification_number', 'ID not set') }}
+                {% if model.entity %}
+                    | {{ model.entity.get('registration_name', '') }}
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="mandate" value="{{ model.mandate }}">
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Signatory Full Name *</label>
+                        <input type="text" name="signatory_name" class="form-control" placeholder="Jacobus Johannes de Wet" required>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="text-white">Date</label>
+                        <input type="date" name="sign_date" class="form-control" value="">
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label class="text-white">Mandate Type</label>
+                        <input type="text" class="form-control" value="{{ model.mandate.replace('_', ' ').title() }}" readonly>
+                    </div>
+                </div>
+
+                <!-- Signature Pad -->
+                <div class="form-group mt-4">
+                    <label class="text-white">Draw Signature</label>
+                    <div class="signature-area" id="signaturePad">
+                        <canvas id="sigCanvas" width="600" height="150" style="border:1px solid #555; background:white; cursor:crosshair; border-radius:4px;"></canvas>
+                    </div>
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-sm btn-outline-warning" onclick="clearSignature()">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <span class="text-white-50 ml-3">Sign above or upload a signature image below</span>
+                    </div>
+                    <input type="hidden" name="signature_data" id="signatureData">
+                </div>
+
+                <!-- Upload signature image -->
+                <div class="form-row mt-3">
+                    <div class="form-group col-md-6">
+                        <label class="text-white">Or Upload Signature Image</label>
+                        <input type="file" name="signature_image" class="form-control-file" accept="image/png,image/jpeg,image/jpg">
+                    </div>
+                </div>
+
+                <!-- Review checklist -->
+                <div class="mt-4 p-3" style="background:rgba(0,0,0,0.2); border-radius:8px;">
+                    <h6 class="text-white mb-3"><i class="fas fa-clipboard-check"></i> Mandate Review Checklist</h6>
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="chkPersonal" required>
+                        <label class="custom-control-label text-white" for="chkPersonal">I confirm the personal details above are correct</label>
+                    </div>
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="chkDocs" required>
+                        <label class="custom-control-label text-white" for="chkDocs">All supporting documents have been uploaded</label>
+                    </div>
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="chkTerms" required>
+                        <label class="custom-control-label text-white" for="chkTerms">I accept the terms and conditions</label>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{{ url_for('wizard.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-signature"></i> Generate & Sign Mandate
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+
+canvas.addEventListener('mousedown', (e) => { drawing = true; ctx.beginPath(); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.moveTo(e.offsetX, e.offsetY); });
+canvas.addEventListener('mousemove', (e) => { if (!drawing) return; ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); });
+canvas.addEventListener('mouseup', () => { drawing = false; document.getElementById('signatureData').value = canvas.toDataURL(); });
+canvas.addEventListener('mouseleave', () => { drawing = false; document.getElementById('signatureData').value = canvas.toDataURL(); });
+
+function clearSignature() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById('signatureData').value = '';
+}
+</script>
+
+<style>
+.progress-stepper { display: flex; align-items: center; justify-content: center; padding: 0.5rem 0; }
+.step-item { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
+.step-circle { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: bold; }
+.step-item.active .step-circle { background: #007bff; border-color: #007bff; color: white; }
+.step-item.completed .step-circle { background: #28a745; border-color: #28a745; color: white; }
+.step-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 4px; text-align: center; }
+.step-connector { flex: 1; height: 2px; background: rgba(255,255,255,0.2); min-width: 20px; margin: 0 4px; margin-bottom: 16px; }
+.signature-area canvas { max-width: 100%; }
+</style>
+{% endblock %}
