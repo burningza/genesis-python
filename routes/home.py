@@ -1,12 +1,20 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, redirect, url_for
+from flask_login import current_user
 from datetime import datetime, timezone
 
 home_bp = Blueprint('home', __name__, template_folder='../templates')
 
 
 @home_bp.route('/')
-@home_bp.route('/home')
 def index():
+    # Redirect authenticated users to wizard, others to login
+    if current_user.is_authenticated:
+        return redirect(url_for('wizard.index'))
+    return render_template('home/index.html')
+
+
+@home_bp.route('/home')
+def home():
     return render_template('home/index.html')
 
 @home_bp.route('/home/about')

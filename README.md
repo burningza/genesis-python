@@ -214,7 +214,14 @@ genesis-python/
 └── vault/                  — uploaded documents (gitignored)
 ```
 
-**99 files total. 15 tests passing.**
+**99 files total. 39 tests passing (24 unit tests + 15 E2E tests).**
+
+**E2E Coverage:**
+- Full 5-step wizard onboarding flow
+- All 6 mandate types (CCM, Appointment, FX Indemnity, Crypto Checklist, Individual Self-Cert, Entity Self-Cert)
+- Vault upload/download flow
+- Authentication flow
+- API endpoints
 
 ---
 

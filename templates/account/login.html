@@ -15,19 +15,7 @@
             </div>
             <div class="card-body text-center">
                 <h1 class="card-title">Sign In</h1>
-                <h5 class="card-subtitle text-muted">Trusted login providers</h5>
-                <p class="card-text text-white">
-                    Press a button to sign in using one of the trusted login providers.
-                </p>
-                <p>
-                    <a class="btn btn-lg btn-outline-white" href="#">
-                        Google <i class="fab fa-google ml-2"></i>
-                    </a>
-                    <a class="btn btn-lg btn-outline-white" href="#">
-                        Microsoft <i class="fab fa-microsoft ml-2"></i>
-                    </a>
-                </p>
-                <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+                <h5 class="card-subtitle text-muted">Welcome to GENESIS</h5>
                 <form method="POST" action="{{ url_for('account.login') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="form-group">

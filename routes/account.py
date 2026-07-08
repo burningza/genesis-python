@@ -9,7 +9,7 @@ account_bp = Blueprint('account', __name__, template_folder='../templates')
 @account_bp.route('/account/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('wizard.index'))
+        return redirect(url_for('wizard.individual'))
 
     if request.method == 'POST':
         email = request.form.get('email', '').strip().lower()
@@ -20,7 +20,7 @@ def login():
             login_user(user)
             flash(f'Welcome back, {user.display_name}!', 'success')
             next_page = request.args.get('next')
-            return redirect(next_page or url_for('wizard.index'))
+            return redirect(next_page or url_for('wizard.individual'))
         else:
             flash('Invalid email or password.', 'danger')
 

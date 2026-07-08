@@ -88,7 +88,7 @@ def individual():
             'za_citizen': form.za_citizen.data,
             'us_citizen': form.us_citizen.data,
             'us_person': form.us_person.data,
-            'accepted_terms_and_conditions': form.accepted_terms.data,
+            # accepted_terms is validated by the form; there is no DB column for it
             'created_by': current_user.public_email,
         }
 

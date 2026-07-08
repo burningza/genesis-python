@@ -10,6 +10,7 @@ class BankAccount(db.Model):
                         default=lambda: str(uuid.uuid4()))
     partition_key = db.Column(db.String(64))
     public_email = db.Column(db.String(255), index=True)
+    reg_no = db.Column(db.String(64))
     account_holder = db.Column(db.String(256))
     bank_name = db.Column(db.String(128))
     branch_code = db.Column(db.String(16))

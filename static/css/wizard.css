@@ -39,7 +39,7 @@
 
 .WizardListItem.list-group-item:hover {
     background-color: rgba(105, 105, 105, 0.8) !important;
-    color: aeaeae;
+    color: #aeaeae;
 }
 
 .WizardListItem.list-group-item.active {

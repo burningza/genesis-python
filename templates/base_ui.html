@@ -20,51 +20,39 @@
         </video>
     </div>
 
-    <header class="header" id="header">
+    <header class="header" id="header" role="banner">
         <div class="header__toggle">
-            <i class='fa fa-bars' id="header-toggle"></i>
+            <i class='fa fa-bars' id="header-toggle" aria-label="Toggle navigation" role="button" tabindex="0"></i>
         </div>
         <div class="header__img">
             <img src="{{ url_for('static', filename='img/logo/genesis_logo_no_frame.jpg') }}" alt="GENESIS">
         </div>
     </header>
 
-    <div class="l-navbar" id="nav-bar">
+    <div class="l-navbar" id="nav-bar" role="navigation" aria-label="Main navigation">
         <nav class="nav">
             <div>
-                <a href="{{ url_for('home.index') }}" class="nav__logo">
-                    <img class="nav__logo-icon" src="{{ url_for('static', filename='img/logo/genesis_logo_no_frame.jpg') }}">
+                <a href="{{ url_for('wizard.index') }}" class="nav__logo">
+                    <img class="nav__logo-icon" src="{{ url_for('static', filename='img/logo/genesis_logo_no_frame.jpg') }}" alt="GENESIS">
                     <span class="nav__logo-name">GENESIS</span>
                 </a>
                 <div class="nav__list">
-                    <a href="{{ url_for('home.index') }}" class="nav__link active">
-                        <i class='fa fa-tachometer-alt nav__icon'></i>
+                    <a href="{{ url_for('wizard.index') }}" class="nav__link active" aria-current="page">
+                        <i class='fa fa-tachometer-alt nav__icon' aria-hidden="true"></i>
                         <span class="nav__name">Dashboard</span>
                     </a>
-                    <a href="{{ url_for('wizard.index') }}" class="nav__link">
-                        <i class='fa fa-magic nav__icon'></i>
+                    <a href="{{ url_for('wizard.individual') }}" class="nav__link">
+                        <i class='fa fa-magic nav__icon' aria-hidden="true"></i>
                         <span class="nav__name">Wizards</span>
                     </a>
-                    <a href="#" class="nav__link">
-                        <i class='fa fa-bell nav__icon'></i>
-                        <span class="nav__name">Notification</span>
-                    </a>
                     <a href="{{ url_for('vault.index') }}" class="nav__link">
-                        <i class='fa fa-shield-alt nav__icon'></i>
+                        <i class='fa fa-shield-alt nav__icon' aria-hidden="true"></i>
                         <span class="nav__name">Vault</span>
-                    </a>
-                    <a href="#" class="nav__link">
-                        <i class='fa fa-chart-line nav__icon'></i>
-                        <span class="nav__name">Analytics</span>
-                    </a>
-                    <a href="#" class="nav__link">
-                        <i class='fa fa-mail-bulk nav__icon'></i>
-                        <span class="nav__name">Support</span>
                     </a>
                 </div>
             </div>
             <a href="{{ url_for('account.logout') }}" class="nav__link">
-                <i class='fa fa-sign-out-alt nav__icon'></i>
+                <i class='fa fa-sign-out-alt nav__icon' aria-hidden="true"></i>
                 <span class="nav__name">Log Out</span>
             </a>
         </nav>
@@ -72,7 +60,7 @@
 
     <div id="page-content">
         <div class="container">
-            <main role="main" id="page-content">
+            <main role="main" class="pb-3">
                 {% include 'partials/_cookie_consent.html' %}
                 {% include 'partials/_messages.html' %}
                 {% block content %}{% endblock %}

@@ -30,7 +30,13 @@ def seed():
             password_hash=generate_password_hash('rep123'),
             role='Representative'
         )
-        db.session.add_all([admin, rep])
+        test = UserAccount(
+            row_key=str(uuid.uuid4()), partition_key='user',
+            public_email='test@genesis.local', display_name='Test Individual',
+            password_hash=generate_password_hash('test123'),
+            role='Individual'
+        )
+        db.session.add_all([admin, rep, test])
         db.session.flush()
 
         # --- Individuals ---
@@ -136,8 +142,9 @@ def seed():
 
         db.session.commit()
         print('Database seeded successfully.')
-        print('  Admin: admin@genesis.local / admin123')
-        print('  Rep:   rep@genesis.local / rep123')
+        print('  Admin:     admin@genesis.local / admin123')
+        print('  Rep:       rep@genesis.local / rep123')
+        print('  Individual test@genesis.local / test123')
         print('  3 individuals, 2 entities, 3 addresses, 3 bank accounts created.')
 
 

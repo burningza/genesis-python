@@ -57,39 +57,39 @@
                     <div class="form-group col-md-6">
                         {{ form.registration_name.label(class="text-white") }}
                         {{ form.registration_name(class="form-control", placeholder="Example (Pty) Ltd") }}
-                        {% for error in form.registration_name.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.registration_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         {{ form.registration_number.label(class="text-white") }}
                         {{ form.registration_number(class="form-control", placeholder="2021/123456/07") }}
-                        {% for error in form.registration_number.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.registration_number.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         {{ form.trading_name.label(class="text-white") }}
                         {{ form.trading_name(class="form-control", placeholder="Trading as") }}
-                        {% for error in form.trading_name.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.trading_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group col-md-4">
                         {{ form.registered_type.label(class="text-white") }}
                         {{ form.registered_type(class="form-control") }}
-                        {% for error in form.registered_type.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.registered_type.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-4">
                         {{ form.industry.label(class="text-white") }}
                         {{ form.industry(class="form-control") }}
-                        {% for error in form.industry.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.industry.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-2">
                         {{ form.country_of_incorporation.label(class="text-white") }}
                         {{ form.country_of_incorporation(class="form-control") }}
-                        {% for error in form.country_of_incorporation.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.country_of_incorporation.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-2">
                         {{ form.country_of_registration.label(class="text-white") }}
                         {{ form.country_of_registration(class="form-control") }}
-                        {% for error in form.country_of_registration.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.country_of_registration.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                 </div>
 
@@ -99,22 +99,22 @@
                     <div class="form-group col-md-3">
                         {{ form.tax_number.label(class="text-white") }}
                         {{ form.tax_number(class="form-control") }}
-                        {% for error in form.tax_number.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.tax_number.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         {{ form.vat_number.label(class="text-white") }}
                         {{ form.vat_number(class="form-control") }}
-                        {% for error in form.vat_number.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.vat_number.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         {{ form.tax_jurisdiction.label(class="text-white") }}
                         {{ form.tax_jurisdiction(class="form-control") }}
-                        {% for error in form.tax_jurisdiction.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.tax_jurisdiction.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         {{ form.activity_jurisdiction.label(class="text-white") }}
                         {{ form.activity_jurisdiction(class="form-control") }}
-                        {% for error in form.activity_jurisdiction.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.activity_jurisdiction.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                 </div>
 
@@ -124,17 +124,17 @@
                     <div class="form-group col-md-4">
                         {{ form.source_of_income.label(class="text-white") }}
                         {{ form.source_of_income(class="form-control", placeholder="e.g. Business profits") }}
-                        {% for error in form.source_of_income.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.source_of_income.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-4">
                         {{ form.source_of_funds.label(class="text-white") }}
                         {{ form.source_of_funds(class="form-control", placeholder="e.g. Inheritance") }}
-                        {% for error in form.source_of_funds.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.source_of_funds.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-4">
                         {{ form.source_of_wealth.label(class="text-white") }}
                         {{ form.source_of_wealth(class="form-control", placeholder="e.g. Property equity") }}
-                        {% for error in form.source_of_wealth.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.source_of_wealth.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                 </div>
 
@@ -144,12 +144,12 @@
                     <div class="form-group col-md-4">
                         {{ form.introducer.label(class="text-white") }}
                         {{ form.introducer(class="form-control", placeholder="Referral source") }}
-                        {% for error in form.introducer.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.introducer.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-2">
                         {{ form.office_phone_number.label(class="text-white") }}
                         {{ form.office_phone_number(class="form-control") }}
-                        {% for error in form.office_phone_number.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.office_phone_number.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-3">
                         <div class="mt-4 pt-2">
@@ -175,17 +175,17 @@
                     <div class="form-group col-md-4">
                         {{ form.cipc_certificate.label(class="text-white") }}
                         {{ form.cipc_certificate(class="form-control-file") }}
-                        {% for error in form.cipc_certificate.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.cipc_certificate.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-4">
                         {{ form.shareholder_agreement.label(class="text-white") }}
                         {{ form.shareholder_agreement(class="form-control-file") }}
-                        {% for error in form.shareholder_agreement.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.shareholder_agreement.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                     <div class="form-group col-md-4">
                         {{ form.organogram.label(class="text-white") }}
                         {{ form.organogram(class="form-control-file") }}
-                        {% for error in form.organogram.errors %}<small class="text-danger">{{ error }}{% endfor %}
+                        {% for error in form.organogram.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
                     </div>
                 </div>
 
@@ -205,14 +205,4 @@
         </div>
     </div>
 </div>
-
-<style>
-.progress-stepper { display: flex; align-items: center; justify-content: center; padding: 0.5rem 0; }
-.step-item { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
-.step-circle { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: bold; }
-.step-item.active .step-circle, .step-item.completed .step-circle { background: #007bff; border-color: #007bff; color: white; }
-.step-item.completed .step-circle { background: #28a745; border-color: #28a745; }
-.step-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 4px; text-align: center; }
-.step-connector { flex: 1; height: 2px; background: rgba(255,255,255,0.2); min-width: 20px; margin: 0 4px; margin-bottom: 16px; }
-</style>
 {% endblock %}

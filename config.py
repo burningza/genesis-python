@@ -25,6 +25,7 @@ class Config:
 
 class DevConfig(Config):
     DEBUG = True
+    WTF_CSRF_ENABLED = os.environ.get('WTF_CSRF_ENABLED', 'true').lower() != 'false'
 
 
 class TestConfig(Config):

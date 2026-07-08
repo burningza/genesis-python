@@ -135,7 +135,7 @@ class IndividualForm(FlaskForm):
     ])
     mobile_number = TelField('Mobile Number', validators=[
         Optional(),
-        Regexp(r'^[\+\d\s\-\(\)]{0,20}$', message='Invalid phone number.')
+        Regexp(r'^[\+\d\s\-\(\)\*#]{0,20}$', message='Invalid phone number.')
     ])
     tax_number = StringField('Tax Reference Number', validators=[
         Optional(),
